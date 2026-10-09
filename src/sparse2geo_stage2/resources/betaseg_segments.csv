@@ -1,0 +1,11 @@
+volume_id,split,z_start,z_end
+c1,train,0,431
+c1,val,528,727
+c1,train,824,1096
+c2,train,0,535
+c2,val,632,831
+c2,train,928,1042
+c3,train,0,415
+c3,val,512,711
+c3,train,808,1022
+c4,test,248,398

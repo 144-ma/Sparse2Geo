@@ -1,0 +1,6 @@
+phase: initial
+model_name: urocell_initial_seed42
+use_wandb: false
+early_stopping_patience: 100
+deterministic: true
+supervised_seed: 42

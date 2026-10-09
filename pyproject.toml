@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparse2geo"
+version = "0.1.0"
+description = "Sparse-supervision volume segmentation and regional segmentation-quality estimation"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+# Stage I uses prepared training and geometry environments; see environments/README.md.
+dependencies = []
+
+[project.optional-dependencies]
+stage2 = ["numpy", "pandas", "scipy", "scikit-learn", "tifffile", "torch"]
+
+[project.scripts]
+sparse2geo = "sparse2geo_stage1.cli:main"
+sparse2geo-stage2 = "sparse2geo_stage2.cli:main"
+
+[tool.setuptools]
+license-files = ["licenses/*.txt", "THIRD_PARTY_NOTICES.md", "third_party/u_segment3d/LICENSE"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sparse2geo_stage1*", "sparse2geo_stage2*"]
+
+[tool.setuptools.package-data]
+sparse2geo_stage1 = ["templates/**/*.yaml"]
+sparse2geo_stage2 = ["resources/*.json", "resources/*.csv"]

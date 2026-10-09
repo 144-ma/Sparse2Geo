@@ -1,0 +1,9 @@
+phase: fullsdf
+model_name: betaseg_fullsdf_seed42
+use_wandb: false
+early_stopping_patience: 100
+deterministic: true
+supervised_seed: 42
+teacher_dense_class_id: 2
+teacher_patches_per_batch: 16
+teacher_samples_per_slice: 1

@@ -1,0 +1,5 @@
+volume_id,role,raw_path,prediction_path,gt_path
+c1,trainval,data/betaseg/c1/raw.tif,data/betaseg/c1/prediction.tif,data/betaseg/c1/gt.tif
+c2,trainval,data/betaseg/c2/raw.tif,data/betaseg/c2/prediction.tif,data/betaseg/c2/gt.tif
+c3,trainval,data/betaseg/c3/raw.tif,data/betaseg/c3/prediction.tif,data/betaseg/c3/gt.tif
+c4,test,data/betaseg/c4/raw.tif,data/betaseg/c4/prediction.tif,data/betaseg/c4/gt.tif

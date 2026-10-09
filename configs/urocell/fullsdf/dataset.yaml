@@ -1,0 +1,41 @@
+type: VolumeDatasetConfig
+dim: 2
+data_dir: DATA_ROOT
+cache_dir: RUN_ROOT/cache
+enable_cache: true
+train_keys:
+- fib1-0-0-0
+- fib1-3-3-0
+- fib1-4-3-0
+test_keys:
+- fib1-3-2-1
+test_center_slices:
+- null
+test_steppings:
+- 1
+test_half_depths:
+- 0
+predict_center_slices:
+- null
+predict_half_depths:
+- 0
+seed: 42
+train_to_val_ratio: 0.85
+patch_size: 64
+n_channels: 1
+n_classes: 4
+samples_per_class_training:
+  0: 15
+  1: 15
+  2: 60
+  3: 15
+samples_per_class_validation:
+  0: 15
+  1: 15
+  2: 60
+  3: 15
+teacher_mask_dir: RUN_ROOT/teacher_masks
+teacher_sdf_dir: RUN_ROOT/teacher_sdfs
+image_pattern: '{split}/images/{key}.tif'
+label_pattern: '{split}/labels/{key}.tif'
+prediction_padding: reflect

@@ -1,0 +1,38 @@
+type: VolumeDatasetConfig
+dim: 2
+data_dir: DATA_ROOT
+cache_dir: RUN_ROOT/cache
+enable_cache: true
+train_keys:
+- high_c1
+- high_c2
+- high_c3
+test_keys:
+- high_c4
+seed: 42
+patch_size: 64
+samples_per_class_training:
+  0: 33
+  1: 33
+  2: 33
+  3: 33
+samples_per_class_validation:
+  0: 33
+  1: 33
+  2: 33
+  3: 33
+predict_center_slices:
+- null
+predict_half_depths:
+- 0
+image_pattern: '{key}/{key}_source.tif'
+label_pattern: '{key}/{key}_gt.tif'
+prediction_padding: valid
+n_classes: 4
+test_center_slices:
+- 626
+test_half_depths:
+- 6
+test_steppings:
+- 3
+train_to_val_ratio: 0.85

@@ -1,0 +1,5 @@
+volume_id,role,raw_path,prediction_path,gt_path
+fib1-0-0-0,development,data/urocell/fib1-0-0-0/raw.tif,data/urocell/fib1-0-0-0/prediction.tif,data/urocell/fib1-0-0-0/gt.tif
+fib1-3-3-0,development,data/urocell/fib1-3-3-0/raw.tif,data/urocell/fib1-3-3-0/prediction.tif,data/urocell/fib1-3-3-0/gt.tif
+fib1-4-3-0,development,data/urocell/fib1-4-3-0/raw.tif,data/urocell/fib1-4-3-0/prediction.tif,data/urocell/fib1-4-3-0/gt.tif
+fib1-3-2-1,test,data/urocell/fib1-3-2-1/raw.tif,data/urocell/fib1-3-2-1/prediction.tif,data/urocell/fib1-3-2-1/gt.tif

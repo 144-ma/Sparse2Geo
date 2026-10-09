@@ -1,0 +1,11 @@
+# Replace the example paths below with locations on your system.
+# Paths in this file are resolved relative to this file.
+# Select betaseg or urocell; both use the same model and workflow.
+profile: betaseg
+data_root: /data/betaseg_exclusive
+run_root: /work/sparse2geo/betaseg_seed42
+train_python: /path/to/epsilon_seg/bin/python
+geometry_python: /path/to/u_segment3d/bin/python
+batch_size: 512
+# Optional for a separately located geometry backend:
+# usegment_root: /path/to/u_segment3d
