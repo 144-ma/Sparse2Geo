@@ -20,3 +20,12 @@ sparse2geo predict --experiment configs/urocell/predict_fib1-3-2-1/exp_config.ya
 ```
 
 Each command writes a segmentation TIFF named for the held-out volume under `outputs/` beside its experiment YAML.
+
+## Segmentation slices shown in Figure 2
+
+Use the same NumPy index on the prepared image, ground-truth labels, and prediction to select the view shown in each panel. TIFF volumes are in `(z, y, x)` order. Indices start at zero and slice stops are exclusive.
+
+| Panel | Dataset and held-out volume | NumPy index | Displayed region |
+| --- | --- | --- | --- |
+| Fig. 2(a) | BetaSeg `high_c4` | `volume[626, 43:521, 56:1058]` | XY crop, 1002 pixels wide by 478 high |
+| Fig. 2(b) | UroCell `fib1-3-2-1` | `volume[116, :, :]` | Full 256 × 256 XY slice |
