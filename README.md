@@ -7,6 +7,8 @@ Sparse2Geo combines sparse-supervision segmentation of volumetric electron micro
 
 BetaSeg and UroCell use the same model and workflow within each stage, with dataset-specific configurations. The repository includes source code, configurations, and data preparation tools. For inference with the final segmentation models, see [Stage I checkpoints and prediction configurations](pretrained/stage1/README.md).
 
+Download the BetaSeg and UroCell test images and reference labels from the [v1.0.0 release](https://github.com/144-ma/Sparse2Geo/releases/tag/v1.0.0).
+
 ## Installation
 
 Python 3.10–3.12 is required. Run commands from the repository root.
