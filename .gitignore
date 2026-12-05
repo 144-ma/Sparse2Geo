@@ -8,6 +8,8 @@ dist/
 runs/
 data/
 *.ckpt
+!/pretrained/stage1/BetaSeg.ckpt
+!/pretrained/stage1/UroCell.ckpt
 *.pt
 *.pth
 *.tif

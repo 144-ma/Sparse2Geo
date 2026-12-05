@@ -1,82 +1,48 @@
 # Stage I: sparse-supervision segmentation
 
-Sparse2Geo is a sparse-supervision segmentation tool for volumetric electron microscopy images. This repository provides the complete Stage I workflow: train a segmenter from sparse annotations, construct a fixed geometric teacher, and train the final model with joint semantic and geometric supervision.
-
-BetaSeg and UroCell share the same model and processing workflow, selected through dataset configurations.
-
-Models, data loading, training, prediction, and geometric teacher construction are implemented in `src/sparse2geo_stage1/` and exposed through the `sparse2geo` command.
-
-Run the commands below from the repository root.
+Stage I trains a segmenter for volumetric electron microscopy images from sparse annotations. To predict the held-out BetaSeg or UroCell volume with the final model, use the checkpoint and command for your dataset. [Pretrained checkpoints and prediction commands](../pretrained/stage1/README.md)
 
 ## Installation
 
-The tool selects interpreters from two separate environments: the training environment for training and prediction, and the geometry environment for aggregation. See [Environment](../environments/README.md) for dependency versions and installation details.
+Run commands from the repository root on Linux with CUDA. Install Sparse2Geo in the prepared training environment, which also runs prediction. The original experiments used Python 3.10. [Environment setup](../environments/README.md)
 
 ```bash
 /path/to/epsilon_seg/bin/python -m pip install --no-deps -e .
+```
+
+To train the full workflow, also install the aggregation backend in the geometry environment.
+
+```bash
 /path/to/u_segment3d/bin/python -m pip install --no-deps -e third_party/u_segment3d
 ```
 
-Run subsequent commands in the training environment. You can also use that environment's `python -m sparse2geo_stage1` instead of `sparse2geo`.
+Run `sparse2geo` or `python -m sparse2geo_stage1` in the training environment.
 
-## Configuration and execution
+## Training
 
-Prepare the inputs according to [Data](DATA.md), then copy and edit the [pipeline configuration](../configs/pipeline.yaml):
-
-```yaml
-profile: betaseg
-data_root: /data/betaseg_exclusive
-run_root: /work/sparse2geo/betaseg_seed42
-train_python: /path/to/epsilon_seg/bin/python
-geometry_python: /path/to/u_segment3d/bin/python
-batch_size: 512
-```
-
-Run the complete workflow:
+Prepare the image and label TIFFs, then edit `configs/pipeline.yaml`. Set `profile` to `betaseg` or `urocell`, point `data_root` to the prepared data, choose a new `run_root` for outputs, and set the paths to both Python interpreters. [Data preparation](DATA.md) · [Example configuration](../configs/pipeline.yaml)
 
 ```bash
 sparse2geo run --config configs/pipeline.yaml
 ```
 
-The tool initializes configurations, trains the initial model, predicts development volumes, performs aggregation across three orthogonal views, constructs the teacher, trains the final model, and predicts and evaluates the test volume. All outputs are stored under `run_root`.
+The initial model predicts the development volumes. The pipeline aggregates these predictions to construct the geometric teacher, trains the final model from scratch, and evaluates it on the held-out volume. To customize training or run individual stages, see the [pipeline reference](PIPELINE.md).
 
-A complete run requires a new output directory. For an existing run directory, select a specific step with `--stage`, for example:
+## Volume prediction
 
-```bash
-sparse2geo run --config configs/pipeline.yaml --stage fullsdf
-```
-
-This starts final-model training from scratch and requires the teacher outputs from earlier steps. It does not resume training from a checkpoint. See [Pipeline](PIPELINE.md) for stages, configuration precedence, and output locations.
-
-For UroCell, set `profile` to `urocell` and specify the corresponding data and run directories. Each preset provides its dataset-specific training parameters. See [Other datasets](EXTENDING.md) for supported extensions and configuration.
-
-## Predicting configured volumes
-
-The complete workflow runs prediction automatically. To predict a configured volume separately, use the per-volume experiment configuration generated during initialization:
+For a model you trained, use the per-volume configuration generated during initialization and the corresponding checkpoint. The example below predicts the held-out BetaSeg volume.
 
 ```bash
 sparse2geo predict \
   --experiment /work/sparse2geo/betaseg_seed42/fullsdf_predict/high_c4/exp_config.yaml \
-  --checkpoint /absolute/path/best_supervised.ckpt \
+  --checkpoint /work/sparse2geo/betaseg_seed42/fullsdf/checkpoints/exp_config/betaseg_fullsdf_seed42/best_supervised.ckpt \
   --batch-size 512 --seed 42
 ```
 
-The prediction data loader reads the image and label files specified in the configuration. Labels determine valid prediction locations, including ignored voxels; they do not provide semantic targets to the model during inference. Use the data and cache layout described in [Usage](USAGE.md).
+The loader reads the image TIFF and uses the label TIFF to locate valid voxels. BetaSeg excludes 32 pixels along each XY edge. UroCell uses reflection padding to cover the full XY field. The held-out prediction configurations cover all Z slices. Voxels outside the prediction domain are saved as `-1`.
 
-Boundary handling follows the dataset configuration automatically; see [Volume prediction](USAGE.md). Outputs are written under the experiment's `outputs/` directory. Individual predictions and the complete workflow use the same prediction implementation.
+The segmenter uses normalization statistics stored in the checkpoint. For repeat predictions, use the same seed, batch size, GPU count, precision, and configuration because the model samples latent variables. When a configuration enables caching, reuse its cache to avoid rebuilding it from development data.
 
-## Documentation
+The Zarr volume and segmentation TIFF are saved beside the experiment YAML under `outputs/exp_config/MODEL_NAME/predictions/CHECKPOINT_STEM/`. The TIFF uses the volume key as its filename, for example `high_c4.tif`. Each prediction run requires a fresh output directory.
 
-- [Pipeline, configuration, and outputs](PIPELINE.md)
-- [Data formats and preparation](DATA.md)
-- [Method and training objectives](METHOD.md)
-- [Detailed commands and supported usage](USAGE.md)
-- [Third-party sources and licenses](../THIRD_PARTY_NOTICES.md)
-
-The repository provides Stage I code and configurations, without raw data or pretrained weights. Prepare the data and train a model before using the resulting checkpoint for inference.
-
-## Development tests
-
-```bash
-python -m unittest discover -s tests -v
-```
+For the segmentation losses, adapting the model to another dataset, or using its predictions for quality estimation, see the [Stage I method](METHOD.md), [other datasets](EXTENDING.md), and [Stage I to Stage II guide](CONNECTING_STAGES.md).

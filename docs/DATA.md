@@ -1,5 +1,7 @@
 # Data and preprocessing
 
+The datasets used in this study are publicly available from the [BetaSeg project page](https://betaseg.github.io/) and the [UroCell repository](https://github.com/MancaZerovnikMekuc/UroCell).
+
 Training inputs are single-channel 3D TIFF arrays in Z, Y, X order. Labels range from 0 to K-1, with -1 indicating ignored voxels. Labels containing -1 must use a signed data type, not uint8. Class counts and volume shapes must be compatible with the model and teacher configuration.
 
 ## BetaSeg
@@ -26,7 +28,7 @@ Development volumes are fib1-0-0-0, fib1-3-3-0, and fib1-4-3-0; the test volume 
 python scripts/prepare_urocell.py --source /data/UroCell --output /data/urocell/selected_3class
 ```
 
-The converter reads NIfTI files from the original `data/`, `mito/binary/`, `lyso/binary/`, and `fv/binary/` directories. It converts XYZ to ZYX and writes 256³ TIFFs. Overlap priority is endolysosome > mitochondria > fusiform vesicle. It also exports overlap counts and source hashes. The converter requires nibabel.
+The converter reads NIfTI files from the original `data/`, `mito/binary/`, `lyso/binary/`, and `fv/binary/` directories. It converts XYZ to ZYX and writes 256³ TIFFs. Overlap priority is endolysosome > mitochondria > fusiform vesicle. It also reports overlap counts. The converter requires nibabel.
 
 ## Splits and sparse sampling
 
@@ -34,4 +36,4 @@ The data module generates train_idx/val_idx within development volumes. The cach
 
 Use a new run/cache directory when changing data, classes, splits, or normalization. To repeat a particular experiment, preserve and reuse its split indices and normalization cache.
 
-Teacher files must cover the complete development volumes and align voxel-for-voxel with raw images and GT. Teacher construction uses full-volume masks; a mask covering only a local slab and padded with zeros is not a substitute.
+Teacher masks and SDFs must cover the complete development volumes and align voxel-for-voxel with the raw images and labels.

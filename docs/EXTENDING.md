@@ -15,4 +15,4 @@ python -m sparse2geo_stage1 init --profile my_dataset --config-root /path/to/con
 
 The initialization, training, teacher, prediction, and evaluation commands support custom profiles. The unified `run` command currently provides presets for the two built-in datasets. Use the same sequence of individual commands for new datasets. Supported inputs are single-channel volumes with 64×64 2D patches. Other input formats require changes and validation of the model and data loader, rather than a YAML change alone.
 
-Run `check` and a small-volume test before full training. Preserve valid supervision locations, split indices, data hashes, seeds, and environment information. Do not use test volumes to select teacher parameters.
+Select teacher parameters on the development volumes. Run `check` and test the configuration on a small volume before full training.

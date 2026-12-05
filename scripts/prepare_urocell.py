@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
 
@@ -42,14 +41,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def load_array(path: Path) -> tuple[nib.Nifti1Image, np.ndarray]:
@@ -217,9 +208,6 @@ def main() -> None:
                     "output_label_dtype": str(saved_label.dtype),
                     "source_range": [float(raw_xyz.min()), float(raw_xyz.max())],
                     "output_range": [int(raw_zyx.min()), int(raw_zyx.max())],
-                    "source_raw_sha256": sha256(raw_path),
-                    "output_image_sha256": sha256(image_path),
-                    "output_label_sha256": sha256(label_path),
                     "raw_header_zooms": [
                         float(value) for value in raw_nifti.header.get_zooms()[:3]
                     ],
@@ -256,7 +244,6 @@ def main() -> None:
             "classes": {str(key): value for key, value in CLASSES.items()},
             "splits": {key: list(value) for key, value in SPLITS.items()},
             "patch_size": 64,
-            "prediction_protocol": "complete Z; exclude 32 pixels at each XY edge",
             "overlap_policy": (
                 "endolysosome overrides mitochondria; mitochondria overrides "
                 "fusiform vesicle; all conflicts are recorded"

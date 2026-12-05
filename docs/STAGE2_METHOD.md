@@ -36,4 +36,4 @@ The validation set is used for learning-rate scheduling, best-checkpoint selecti
 
 Compute overall MAE, RMSE, and Spearman correlation separately from macro metrics, which average equally across the three classes. Low quality is defined by the strict threshold `<0.90`, and severe low quality by `<0.80`. The risk score is `1-qhat`. Review@10% uses a ceiling operation for the review count and stable sorting. Undefined AUC or correlation values caused by single-class or constant inputs are represented as null.
 
-The UroCell experiment assesses scale adaptation after updating the Stage I prediction source. Its experimental history includes prior access to test results from an earlier prediction source.
+The held-out test volumes are `c4` for BetaSeg and `fib1-3-2-1` for UroCell.

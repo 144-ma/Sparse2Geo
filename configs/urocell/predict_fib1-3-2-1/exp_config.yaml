@@ -1,0 +1,4 @@
+project_name: sparse2geo-stage1
+dataset_cfg_path: dataset.yaml
+train_cfg_path: ../fullsdf/train.yaml
+model_cfg_path: ../fullsdf/model.yaml

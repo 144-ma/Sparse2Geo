@@ -5,7 +5,7 @@ Sparse2Geo combines sparse-supervision segmentation of volumetric electron micro
 - **Stage I** trains a segmenter from sparse annotations, constructs a fixed geometric teacher, and trains the final segmenter with semantic and geometric supervision.
 - **Stage II** estimates regional segmentation quality from raw images and local signed distance fields computed from Stage I predictions.
 
-BetaSeg and UroCell use the same model and workflow within each stage, with dataset-specific configurations. The repository includes source code, configurations, and data preparation tools. Raw data and pretrained weights are not included.
+BetaSeg and UroCell use the same model and workflow within each stage, with dataset-specific configurations. The repository includes source code, configurations, and data preparation tools. For inference with the final segmentation models, see [Stage I checkpoints and prediction configurations](pretrained/stage1/README.md).
 
 ## Installation
 
@@ -78,13 +78,4 @@ third_party/            Geometric aggregation backend and its license
 licenses/               Third-party license texts
 environments/           Dependency versions and runtime instructions
 docs/                   Methods and usage
-tests/                  Tests for both stages
-```
-
-## Development tests
-
-Run in an environment containing the training and Stage II dependencies:
-
-```bash
-python -m unittest discover -s tests -v
 ```

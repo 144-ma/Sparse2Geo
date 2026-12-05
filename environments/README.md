@@ -1,6 +1,6 @@
 # Environment
 
-Training/inference and geometric aggregation use separate environments. The following principal dependency versions are available from the original experiment records:
+For inference with a pretrained Stage I checkpoint, install only the training/inference environment. To train the full pipeline from scratch, also install the geometry environment for teacher construction.
 
 | Dependency | Training/inference | Aggregation |
 | --- | --- | --- |
@@ -17,17 +17,6 @@ Training/inference and geometric aggregation use separate environments. The foll
 `training-known-constraints.txt` and `geometry-known-constraints.txt` contain known version constraints for the training and geometry environments, respectively. They are not complete installation lists or lockfiles. Some dependency versions and the Python patch version are unspecified in the original records.
 
 Runtime dependencies are managed by the external environments; `pyproject.toml` does not automatically install or upgrade them. In the prepared training environment, run `pip install --no-deps -e .`. In the geometry environment, run `pip install --no-deps -e third_party/u_segment3d`. PyTorch `+cu121` builds require a matching wheel source and a compatible GPU driver. Hardware, CUDA, and dependency changes may produce numerical differences.
-
-## Recording an environment
-
-Export installed versions from each environment:
-
-```bash
-/path/to/epsilon_seg/bin/python scripts/export_environment.py --output /work/environments/training
-/path/to/u_segment3d/bin/python scripts/export_environment.py --output /work/environments/geometry
-```
-
-Output directories must not already exist. The script writes `environment.json` and `requirements-exact.txt` to record Python, package versions, and available CUDA information. A package list alone does not capture all system libraries and drivers.
 
 ## Data preparation dependency
 

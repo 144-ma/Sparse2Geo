@@ -71,7 +71,7 @@ def train(exp_config: ExperimentConfig):
         filename=supervised_best_ckpt_path.stem,
         mode=MONITOR_MODE,
         save_top_k=train_config.checkpoint_save_top_k,
-        save_last=True,
+        save_last=False,
     )
     
     if train_config.use_wandb:

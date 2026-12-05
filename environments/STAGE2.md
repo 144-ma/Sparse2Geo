@@ -1,8 +1,12 @@
 # Environment
 
-The project supports Python 3.10–3.12 and depends on PyTorch, NumPy, pandas, SciPy, scikit-learn, and tifffile. See `pyproject.toml` for the dependency list.
+From the repository root, install Stage II and its dependencies with Python 3.10–3.12.
 
-The following versions are available from the original experiment records:
+```bash
+python -m pip install -e ".[stage2]"
+```
+
+The table lists the recorded versions of four Stage II dependencies. Choose a PyTorch build compatible with your GPU and driver.
 
 | Dependency | Version |
 |---|---|
@@ -11,11 +15,9 @@ The following versions are available from the original experiment records:
 | pandas | 2.3.2 |
 | SciPy | 1.15.3 |
 
-The original records do not establish exact versions for scikit-learn and tifffile, so this table is not a complete dependency lock. Choose a PyTorch build compatible with your Python version, GPU, and driver. Dependency or hardware changes may produce numerical differences.
+## Optional UroCell runtime settings
 
-## UroCell runtime settings
-
-To use the original runtime settings, set these variables before launching Python:
+To use the UroCell experiment settings, export these variables before launching Python.
 
 ```bash
 export PYTHONHASHSEED=42
@@ -26,4 +28,4 @@ export PYTHONUNBUFFERED=1
 export WANDB_MODE=disabled
 ```
 
-The original BetaSeg job did not explicitly set these variables. The training random seed is specified by `seed` in the dataset configuration.
+Set the training random seed with `seed` in the dataset configuration.

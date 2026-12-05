@@ -110,13 +110,7 @@ src/sparse2geo_stage2/   Models, data processing, training, and inference
 configs/                Dataset configurations and input path templates
 environments/           Dependencies and runtime settings
 docs/                   Method documentation
-tests/                  Workflow tests
 ```
 
-Stage I connects to this tool through segmentation TIFFs. This repository provides source code and configurations, without raw volumes or pretrained weights. Train a model with `train`, then pass the resulting checkpoint to `--checkpoint` for inference.
+Use the final Stage I segmentation TIFFs as inputs. For Stage II inference, pass the quality-estimator checkpoint saved by `sparse2geo-stage2 train` to `--checkpoint`. [Connecting the stages](CONNECTING_STAGES.md)
 
-## Development tests
-
-```bash
-python -m unittest discover -s tests -v
-```

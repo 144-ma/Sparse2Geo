@@ -301,10 +301,10 @@ class LVAEModel(L.LightningModule):
             dense_seg_logits = dense_seg_logits[valid_mask]
             targets = targets[valid_mask]
 
-        # The method uses exactly one annotated center per human anchor.
+        # SparsePatchDataset places the sampled anchor at the lower central index.
         sparse_targets = torch.full_like(targets, fill_value=-1)
-        center = tuple(size // 2 for size in targets.shape[1:])
-        index = (slice(None), *center)
+        anchor = tuple((size - 1) // 2 for size in targets.shape[1:])
+        index = (slice(None), *anchor)
         sparse_targets[index] = targets[index]
         targets = sparse_targets
 

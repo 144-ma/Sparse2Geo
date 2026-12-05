@@ -414,8 +414,8 @@ class PredictionDataset(Dataset):
         self.masks = masks
 
         self.ps = int(patch_size)
-        assert self.ps % 2 == 0, "Patch size must be even; center is (ps/2-1, ps/2-1)."
-        self.half = self.ps // 2  # 32 for 64x64 -> center at (31,31)
+        assert self.ps % 2 == 0, "Patch size must be even."
+        self.half = self.ps // 2
        
         self.images = self._fix_images_shape(self.images)
         self.labels = self._fix_images_shape(self.labels)

@@ -1,6 +1,5 @@
 """Freeze full-volume aggregated masks and clipped, unnormalized SDFs."""
 from __future__ import annotations
-import hashlib
 import json
 from pathlib import Path
 import numpy as np
@@ -30,6 +29,6 @@ def build_teacher(mask_path, run_root, key, class_id=2):
         tifffile.imwrite(path,value,photometric='minisblack')
     record={'key':key,'class_id':class_id,'shape_zyx':list(mask.shape),'clip':SDF_CLIP,
             'normalized':False,'sign':'inside_positive_outside_negative',
-            'source':str(mask_path.resolve()),'source_sha256':hashlib.sha256(mask_path.read_bytes()).hexdigest()}
+            'source':str(mask_path.resolve())}
     manifest.write_text(json.dumps(record,indent=2),encoding='utf-8')
     return record
