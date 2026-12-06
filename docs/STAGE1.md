@@ -4,17 +4,7 @@ Stage I trains a segmenter for volumetric electron microscopy images from sparse
 
 ## Installation
 
-Run commands from the repository root on Linux with CUDA. Install Sparse2Geo in the prepared training environment, which also runs prediction. The original experiments used Python 3.10. [Environment setup](../environments/README.md)
-
-```bash
-/path/to/epsilon_seg/bin/python -m pip install --no-deps -e .
-```
-
-To train the full workflow, also install the aggregation backend in the geometry environment.
-
-```bash
-/path/to/u_segment3d/bin/python -m pip install --no-deps -e third_party/u_segment3d
-```
+Follow the [Stage I installation guide](../environments/README.md) from the repository root. Use the training environment for pretrained inference. For the full pipeline, also create the geometry environment and set both interpreter paths in the pipeline configuration.
 
 Run `sparse2geo` or `python -m sparse2geo_stage1` in the training environment.
 

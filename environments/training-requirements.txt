@@ -1,0 +1,20 @@
+# Stage I training, evaluation and checkpoint inference. Install the PyTorch
+# wheels for your platform first (see README.md). pip installs transitive deps.
+torch==2.5.1
+torchvision==0.20.1
+lightning==2.6.1
+torchmetrics==1.9.0
+tensorboard==2.20.0
+wandb==0.19.11
+numpy==2.0.1
+scipy==1.15.3
+zarr==2.18.3
+numcodecs==0.13.1
+pydantic==2.13.4
+python-dotenv==1.2.2
+matplotlib==3.10.5
+PyYAML
+scikit-image
+tifffile
+imagecodecs
+tqdm

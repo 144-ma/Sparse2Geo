@@ -13,12 +13,7 @@ Download the BetaSeg and UroCell test images and reference labels from the [v1.0
 
 Python 3.10–3.12 is required. Run commands from the repository root.
 
-Stage I uses separate training and geometry environments. Prepare the dependencies described in [Stage I environment](environments/README.md), then install:
-
-```bash
-/path/to/epsilon_seg/bin/python -m pip install --no-deps -e .
-/path/to/u_segment3d/bin/python -m pip install --no-deps -e third_party/u_segment3d
-```
+Follow the [Stage I installation guide](environments/README.md) to create a training/inference environment from scratch and check the installation. Pretrained inference needs only this environment. The full training pipeline also uses a separate geometry environment for teacher construction.
 
 Both `sparse2geo` and `sparse2geo-stage2` are installed by the root package. Stage II can run in the training environment if its dependencies are available, or in a separate environment. To install Stage II dependencies in a separate environment:
 

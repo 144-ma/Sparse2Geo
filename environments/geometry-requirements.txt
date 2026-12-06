@@ -1,0 +1,12 @@
+# Install from the checkout root. The vendored backend declares its own
+# runtime dependencies; these constraints select the recorded geometry builds.
+-c geometry-known-constraints.txt
+-e ./third_party/u_segment3d
+torch
+torchvision
+numpy
+scipy
+PyYAML
+tifffile
+numexpr
+scikit-fmm
